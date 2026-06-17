@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root, [data-theme="light"] {
+    --bg-color: #fcfbfa;
+    --surface-color: #f5f3ef;
+    --text-color: #1a1918;
+    --text-muted: #5e5c58;
+    --border-color: rgba(0, 0, 0, 0.08);
+    --accent-color: #b87c42;
+    --accent-rgb: 184, 124, 66;
+    --overlay-gradient: linear-gradient(to right, rgba(252, 251, 250, 0.95) 0%, rgba(252, 251, 250, 0.7) 40%, rgba(252, 251, 250, 0) 100%);
+    --overlay-color: rgba(252, 251, 250, 0.35);
+    --nav-bg: rgba(252, 251, 250, 0.90);
+    --card-bg: #ffffff;
+  }
+
+  [data-theme="dark"] {
+    --bg-color: #121110;
+    --surface-color: #1b1a19;
+    --text-color: #f5f3ef;
+    --text-muted: #a3a19d;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --accent-color: #d49b6a;
+    --accent-rgb: 212, 155, 106;
+    --overlay-gradient: linear-gradient(to right, rgba(18, 17, 16, 0.95) 0%, rgba(18, 17, 16, 0.7) 40%, rgba(18, 17, 16, 0) 100%);
+    --overlay-color: rgba(18, 17, 16, 0.35);
+    --nav-bg: rgba(18, 17, 16, 0.90);
+    --card-bg: #1e1d1c;
+  }
+
+  [data-theme="earth"] {
+    --bg-color: #6F625D;
+    --surface-color: #5F5551;
+    --text-color: #F8F6F5;
+    --text-muted: #D1C9C5;
+    --border-color: rgba(255, 255, 255, 0.1);
+    --accent-color: #B7ABA5;
+    --accent-rgb: 183, 171, 165;
+    --overlay-gradient: linear-gradient(to right, rgba(111, 98, 93, 0.95) 0%, rgba(111, 98, 93, 0.7) 40%, rgba(111, 98, 93, 0) 100%);
+    --overlay-color: rgba(111, 98, 93, 0.35);
+    --nav-bg: rgba(111, 98, 93, 0.90);
+    --card-bg: #7C706A;
+  }
+
+  body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+}
+
+@layer utilities {
+  .font-body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  .font-display {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hide-scrollbar {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE and Edge */
+  }
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+}
+
+/* Scrollbar animation as specified */
+@keyframes scrollBar {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(200%); }
+}
+
+.animate-scrollBar {
+  animation: scrollBar 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+
+/* Pulsing effect for annotations */
+@keyframes pulseGlow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.6);
+    opacity: 0.2;
+  }
+}
+
+.animate-pulseGlow {
+  animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
